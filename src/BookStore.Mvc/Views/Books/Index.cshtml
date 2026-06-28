@@ -1,0 +1,91 @@
+﻿@model IReadOnlyList<BookStore.Mvc.Models.BookViewModels.BookViewModel>
+@{
+    ViewData["Title"] = "Kitaplar";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Kitaplar</h2>
+
+    <a asp-controller="Books" asp-action="Create" class="btn btn-primary">
+        Yeni Kitap Ekle
+    </a>
+</div>
+
+@if (TempData["ErrorMessage"] is not null)
+{
+    <div class="alert alert-danger">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">
+        Henüz kayıtlı kitap bulunmuyor.
+    </div>
+}
+else
+{
+    <table class="table table-bordered table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Id</th>
+                <th>Kitap Adı</th>
+                <th>Yazar</th>
+                <th>ISBN</th>
+                <th>Sayfa</th>
+                <th>Fiyat</th>
+                <th>Yayın Tarihi</th>
+                <th style="width: 220px;">İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var book in Model)
+            {
+                <tr>
+                    <td>@book.Id</td>
+                    <td>@book.Title</td>
+                    <td>@book.AuthorName</td>
+                    <td>@book.Isbn</td>
+                    <td>@book.PageCount</td>
+                    <td>@book.Price.ToString("N2") ₺</td>
+                    <td>
+                        @(book.PublishedDate.HasValue
+                            ? book.PublishedDate.Value.ToString("dd.MM.yyyy")
+                            : "-")
+                    </td>
+                    <td>
+                        <div class="d-flex gap-1">
+                            <a asp-controller="Books"
+                               asp-action="Details"
+                               asp-route-id="@book.Id"
+                               class="btn btn-sm btn-info">
+                                Detay
+                            </a>
+
+                            <a asp-controller="Books"
+                               asp-action="Edit"
+                               asp-route-id="@book.Id"
+                               class="btn btn-sm btn-warning">
+                                Güncelle
+                            </a>
+
+                            <form asp-controller="Books"
+                                  asp-action="Delete"
+                                  asp-route-id="@book.Id"
+                                  method="post"
+                                  onsubmit="return confirm('Bu kitabı silmek istediğine emin misin?');">
+
+                                @Html.AntiForgeryToken()
+
+                                <button type="submit" class="btn btn-sm btn-danger">
+                                    Sil
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

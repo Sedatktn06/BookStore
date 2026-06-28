@@ -1,0 +1,71 @@
+﻿@model BookStore.Mvc.Models.BookViewModels.BookViewModel
+
+@{
+    ViewData["Title"] = "Kitap Detayı";
+}
+
+<h2>Kitap Detayı</h2>
+
+<hr />
+
+<div class="card">
+    <div class="card-body">
+        <h4 class="card-title">@Model.Title</h4>
+        <h6 class="card-subtitle mb-3 text-muted">@Model.AuthorName</h6>
+
+        <dl class="row">
+            <dt class="col-sm-3">Id</dt>
+            <dd class="col-sm-9">@Model.Id</dd>
+
+            <dt class="col-sm-3">Kitap Adı</dt>
+            <dd class="col-sm-9">@Model.Title</dd>
+
+            <dt class="col-sm-3">Yazar</dt>
+            <dd class="col-sm-9">@Model.AuthorName</dd>
+
+            <dt class="col-sm-3">Açıklama</dt>
+            <dd class="col-sm-9">@(string.IsNullOrWhiteSpace(Model.Description) ? "-" : Model.Description)</dd>
+
+            <dt class="col-sm-3">ISBN</dt>
+            <dd class="col-sm-9">@(string.IsNullOrWhiteSpace(Model.Isbn) ? "-" : Model.Isbn)</dd>
+
+            <dt class="col-sm-3">Sayfa Sayısı</dt>
+            <dd class="col-sm-9">@Model.PageCount</dd>
+
+            <dt class="col-sm-3">Fiyat</dt>
+            <dd class="col-sm-9">@Model.Price.ToString("N2") ₺</dd>
+
+            <dt class="col-sm-3">Yayın Tarihi</dt>
+            <dd class="col-sm-9">
+                @(Model.PublishedDate.HasValue
+                    ? Model.PublishedDate.Value.ToString("dd.MM.yyyy")
+                    : "-")
+            </dd>
+
+            <dt class="col-sm-3">Oluşturulma Tarihi</dt>
+            <dd class="col-sm-9">@Model.CreatedDate.ToString("dd.MM.yyyy HH:mm")</dd>
+
+            <dt class="col-sm-3">Güncellenme Tarihi</dt>
+            <dd class="col-sm-9">
+                @(Model.UpdatedDate.HasValue
+                    ? Model.UpdatedDate.Value.ToString("dd.MM.yyyy HH:mm")
+                    : "-")
+            </dd>
+        </dl>
+
+        <div class="d-flex gap-2">
+            <a asp-controller="Books"
+               asp-action="Edit"
+               asp-route-id="@Model.Id"
+               class="btn btn-warning">
+                Güncelle
+            </a>
+
+            <a asp-controller="Books"
+               asp-action="Index"
+               class="btn btn-secondary">
+                Geri Dön
+            </a>
+        </div>
+    </div>
+</div>
